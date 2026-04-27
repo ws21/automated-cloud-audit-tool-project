@@ -1,0 +1,160 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+
+<div class="aws-info-container">
+
+<div class="aws-header">
+
+<h1>AWS Security Audit</h1>
+<br>
+<p>
+This platform performs an automated security audit of your AWS account.
+It analyzes your cloud configuration and identifies security risks
+using industry best practices.
+</p>
+
+</div>
+
+
+<h2 class="section-title">Security Checks Performed</h2>
+
+<div class="rules-grid">
+
+<div class="rule-card">
+<h3>1. Root Account Usage</h3>
+<p>Detects if the root account is used for daily operations.</p>
+</div>
+
+<div class="rule-card">
+<h3>2. Multi-Factor Authentication</h3>
+<p>Checks if MFA is enabled for IAM users.</p>
+</div>
+
+<div class="rule-card">
+<h3>3. Public S3 Buckets</h3>
+<p>Identifies S3 buckets accessible to the public.</p>
+</div>
+
+<div class="rule-card">
+<h3>4. IAM Password Policy</h3>
+<p>Ensures strong password policies are configured.</p>
+</div>
+
+<div class="rule-card">
+<h3>5. Access Key Rotation</h3>
+<p>Detects old IAM access keys that require rotation.</p>
+</div>
+
+<div class="rule-card">
+<h3>6. IAM Users Without Policies</h3>
+<p>Finds users lacking required security policies.</p>
+</div>
+
+<div class="rule-card">
+<h3>7. Security Groups Exposure</h3>
+<p>Checks if ports are open to the internet (0.0.0.0/0).</p>
+</div>
+
+<div class="rule-card">
+<h3>8. CloudTrail Logging</h3>
+<p>Verifies whether AWS CloudTrail is enabled.</p>
+</div>
+
+<div class="rule-card">
+<h3>9. EC2 Public Exposure</h3>
+<p>Detects publicly accessible EC2 instances.</p>
+</div>
+
+<div class="rule-card">
+<h3>10. Unused IAM Credentials</h3>
+<p>Identifies inactive credentials that should be removed.</p>
+</div>
+
+</div>
+
+
+<h2 class="section-title">Why We Need Your Credentials</h2>
+
+<div class="white-box">
+
+<p>
+To perform the audit, the system requires read-only access to your AWS
+configuration. Your credentials are used only during the audit process
+and are not permanently stored.
+</p>
+
+<p>
+For best security practice, create a dedicated IAM user with the
+<strong>SecurityAudit</strong> policy.
+</p>
+
+</div>
+
+
+<h2 class="section-title">Required AWS Permission</h2>
+
+<div class="white-box">
+
+<strong>Policy:</strong> SecurityAudit  
+<p>Allows read-only access to AWS security configurations.</p>
+
+</div>
+
+
+<h2 class="section-title">How to Generate Access Keys</h2>
+
+<div class="white-box">
+
+<ol>
+
+<li>Login to the AWS Management Console</li>
+
+<li>Navigate to IAM → Users</li>
+
+<li>Create a new user</li>
+
+<li>Select <b>Programmatic Access</b></li>
+
+<li>Attach policy <b>SecurityAudit</b></li>
+
+<li>Create the user</li>
+
+<li>Copy the Access Key and Secret Key</li>
+
+</ol>
+
+</div>
+
+
+<h2 class="section-title">Region</h2>
+
+<div class="white-box">
+
+<p>Example AWS regions:</p>
+
+<ul>
+
+<li>us-east-1 (US East)</li>
+
+<li>ap-south-1 (Mumbai)</li>
+
+<li>eu-west-1 (Ireland)</li>
+
+</ul>
+
+</div>
+
+
+<div class="audit-btn-container">
+
+<a href="/audit" class="btn" type="button">
+Proceed to Run Audit
+</a>
+
+</div>
+
+</div>
+
+{% endblock %}

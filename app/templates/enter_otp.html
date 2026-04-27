@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<div class="auth-card">
+
+<h2>Email Verification</h2>
+
+<p>Enter the OTP sent to your email</p>
+
+<form method="POST" action="/verify-email-otp">
+
+<input type="text" name="otp" placeholder="Enter Email OTP" required>
+
+<button type="submit"> Verify OTP </button>
+
+</form>
+
+</div>
+
+{% endblock %}

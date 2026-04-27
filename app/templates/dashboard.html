@@ -1,0 +1,86 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<div class="dashboard-container">
+
+<h1 class="dashboard-title">User Dashboard</h1>
+<br>
+<p class="dashboard-welcome">
+Welcome {{ session['email'] }}
+</p>
+
+<div class="dashboard-grid">
+
+<!-- RUN AUDIT -->
+
+<div class="dashboard-card">
+
+<h3>Run Security Audit</h3>
+
+<p>
+Scan your AWS account and detect potential security risks.
+</p>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+<a href="/audit" class="dashboard-btn">
+Run Audit
+</a>
+
+</div>
+
+
+<!-- AUDIT HISTORY -->
+
+<div class="dashboard-card">
+
+<h3>Audit History</h3>
+
+<p>
+View your previous security audit reports.
+</p>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+<a href="/audit-history" class="dashboard-btn">
+View History
+</a>
+
+</div>
+
+
+<!-- FEEDBACK -->
+
+<div class="dashboard-card">
+
+<h3>Send Feedback</h3>
+
+<p>
+Contact the administrator or report system issues.
+</p>
+&nbsp;&nbsp;&nbsp;
+<a href="/feedback" class="dashboard-btn">
+Send Feedback
+</a>
+
+</div>
+
+
+<!-- AWS GUIDE -->
+
+<div class="dashboard-card">
+
+<h3>AWS Permissions Guide</h3>
+
+<p>
+Learn how to create AWS credentials safely for the audit.
+</p>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+<a href="/aws-permissions" class="dashboard-btn">
+View Guide
+</a>
+
+</div>
+
+</div>
+
+</div>
+
+{% endblock %}

@@ -1,0 +1,41 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<div class="page-card">
+
+<h2>Audit History</h2>
+
+<table class="result-table">
+
+<tr>
+<th>ID</th>
+<th>Region</th>
+<th>Date</th>
+<th>Report</th>
+</tr>
+
+{% for audit in audits %}
+
+<tr>
+
+<td>{{ audit.id }}</td>
+
+<td>{{ audit.region }}</td>
+
+
+<td>{{ audit.created_at }}</td>
+
+<td>
+<a href="/audit-results/{{ audit.id }}" class="btn-small">View</a>
+</td>
+
+</tr>
+
+{% endfor %}
+
+</table>
+
+</div>
+
+{% endblock %}

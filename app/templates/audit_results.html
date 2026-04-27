@@ -1,0 +1,62 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<div class="audit-container">
+
+<h2>AWS Security Audit Results</h2>
+
+{% set total = results|length %}
+{% set score = results | selectattr("status") | list | length %}
+
+<div class="score-box">
+
+<h3>Security Score</h3>
+
+<div class="score-text">
+{{ score }} / {{ total }}
+</div>
+
+<div class="progress-bar">
+<div class="progress-fill" style="--progress: {{ (score/total)*100 }}%;"></div>
+
+</div>
+
+</div>
+
+<table class="audit-table">
+
+<tr>
+<th>Security Rule</th>
+<th>Status</th>
+</tr>
+
+{% for r in results %}
+
+<tr>
+
+<td>{{ r.rule }}</td>
+
+<td>
+{% if r.status %}
+<span class="status-pass">PASS</span>
+{% else %}
+<span class="status-fail">FAIL</span>
+{% endif %}
+</td>
+
+</tr>
+
+{% endfor %}
+
+</table>
+
+<br>
+
+<a href="/download-pdf/{{ audit_id }}" class="download-btn">
+Download PDF Report
+</a>
+
+</div>
+
+{% endblock %}

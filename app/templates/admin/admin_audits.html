@@ -1,0 +1,61 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<h2>Audit History</h2>
+
+<table class="admin-table">
+
+<thead>
+
+<tr>
+<th>&nbsp;ID</th>
+<th>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+    &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;User</th>
+<th>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Region</th>
+<th>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Date</th>
+<th>&nbsp;&nbsp;&nbsp;Results</th>
+<th>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+    &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;PDF</th>
+<th>Action</th>
+</tr>
+
+</thead>
+
+<tbody>
+
+{% for audit in audits %}
+
+<tr>
+
+<td>&nbsp;&nbsp;{{ audit.id }}</td>
+
+<td>&nbsp;&nbsp;{{ audit.email }}</td>
+
+<td>&nbsp;&nbsp;{{ audit.region }}</td>
+
+<td>&nbsp;{{ audit.created_at }}</td>
+<td>&nbsp;&nbsp;
+<a href="/audit-results/{{ audit.id }}" class="btn-small">View</a>
+</td>
+<td> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+<a href="/download-pdf/{{ audit_id }}" class="download-btn">
+Download PDF Report
+</a>
+</td>
+<td>
+<form method="POST" action="/admin/delete-audit/{{ audit.id }}">
+<button class="btn-danger">Delete</button>
+</form>
+
+</td>
+
+</tr>
+
+{% endfor %}
+
+</tbody>
+
+</table>
+
+{% endblock %}

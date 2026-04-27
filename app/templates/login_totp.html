@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<div class="auth-card">
+
+<h2>Two Factor Authentication</h2>
+
+<p>Enter the 6-digit code from your Authenticator App</p>
+
+<form method="POST" action="/verify-login-totp">
+
+<input type="text" name="otp" placeholder="Enter OTP" required>
+
+<button type="submit">Verify OTP</button>
+
+</form>
+
+</div>
+
+{% endblock %}

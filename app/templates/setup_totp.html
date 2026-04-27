@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<div class="auth-card">
+
+<h2>Setup Two-Factor Authentication</h2>
+
+<p>Scan this QR code using Google Authenticator or Microsoft Authenticator</p>
+
+<div class="qr-box">
+<img src="data:image/png;base64,{{ qr_code }}">
+</div>
+
+<form method="POST" action="/setup-totp">
+
+<input type="text" name="otp" placeholder="Enter Authenticator OTP" required>
+
+<button type="submit">Verify & Activate</button>
+
+</form>
+
+</div>
+
+{% endblock %}

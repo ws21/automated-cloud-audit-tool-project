@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+
+    <meta charset="UTF-8">
+    <title>Automated Cloud Security Audit Tool</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+
+</head>
+
+<body>
+
+<header>
+
+    <div class="navbar">
+
+        <div class="logo">
+            Automated Cloud Security Audit Tool
+        </div>
+
+        {% if session.get("user_id") %}
+
+        <nav>
+
+            {% if session.get("role") == "admin" %}
+
+                <a href="/admin/dashboard">Admin Dashboard</a>
+                <a href="/admin/users">Users</a>
+                <a href="/admin/audits">Audits</a>
+                <a href="/admin/feedback">Feedback</a>
+
+            {% else %}
+
+                <a href="/dashboard">Dashboard</a>
+                <a href="/audit">Run Audit</a>
+                <a href="/audit-history">Audit History</a>
+                <a href="/feedback">Feedback</a>
+                <a href="/aws-permissions">AWS Guide</a>
+
+            {% endif %}
+
+            <a href="/logout">Logout</a>
+
+        </nav>
+
+        {% endif %}
+
+    </div>
+
+</header>
+
+
+<div class="container">
+
+    {% with messages = get_flashed_messages() %}
+        {% if messages %}
+
+            <div class="flash">
+
+                {% for msg in messages %}
+                    <p>{{ msg }}</p>
+                {% endfor %}
+
+            </div>
+
+        {% endif %}
+    {% endwith %}
+
+
+    {% block content %}
+    {% endblock %}
+
+</div>
+
+
+<footer>
+
+    <p>© 2026 Automated Cloud Security Audit Tool</p>
+
+</footer>
+
+
+</body>
+</html>

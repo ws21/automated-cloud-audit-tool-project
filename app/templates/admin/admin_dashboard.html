@@ -1,0 +1,47 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<div class="admin-container">
+
+<h2>Admin Dashboard</h2>
+
+<br><br><br>
+<div class="admin-cards">
+
+<div class="admin-card">
+<h3>Total Users</h3>
+<p>{{ total_users }}</p>
+</div>
+
+<div class="admin-card">
+<h3>Total Audits</h3>
+<p>{{ total_audits }}</p>
+</div>
+
+<div class="admin-card">
+<h3>Total Feedback</h3>
+<p>{{ total_feedback }}</p>
+</div>
+
+</div>
+<br><br>
+<div class="admin-menu">
+
+<a href="/admin/users" class="admin-btn">
+Manage Users
+</a>
+
+<a href="/admin/audits" class="admin-btn">
+View Audits
+</a>
+
+<a href="/admin/feedback" class="admin-btn">
+Manage Feedback
+</a>
+
+</div>
+
+</div>
+
+{% endblock %}

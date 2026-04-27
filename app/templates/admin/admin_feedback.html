@@ -1,0 +1,71 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<h2>User Feedback</h2>
+
+<table class="admin-table">
+
+<thead>
+
+<tr>
+<th>ID</th>
+<th>User</th>
+<th>Message</th>
+<th>Date</th>
+<th>Reply</th>
+<th>Delete</th>
+</tr>
+
+</thead>
+
+<tbody>
+
+{% for fb in feedbacks %}
+
+<tr>
+
+<td>{{ fb.id }}</td>
+
+<td>{{ fb.email }}</td>
+
+<td>{{ fb.message }}</td>
+
+<td>{{ fb.created_at }}</td>
+
+<td>
+
+<form method="POST" action="/admin/reply-feedback/{{ fb.id }}">
+
+<input type="text"
+name="reply"
+placeholder="Write reply..."
+required>
+
+<button class="admin-btn">
+Send
+</button>
+
+</form>
+
+</td>
+
+<td>
+
+<form method="POST" action="/admin/delete-feedback/{{ fb.id }}">
+<button class="btn-danger">
+Delete
+</button>
+</form>
+
+</td>
+
+</tr>
+
+{% endfor %}
+
+</tbody>
+
+</table>
+
+{% endblock %}
